@@ -1,5 +1,6 @@
 import { motion } from 'motion/react';
 import React, { useState } from 'react';
+import heroPhoto from '../unnamed.jpg';
 import { 
   User, 
   Smartphone, 
@@ -65,7 +66,7 @@ export default function App() {
     };
 
     try {
-      const response = await fetch('/api/submit-student', {
+      const response = await fetch('https://dragonsystem.runasp.net/api/Student', {
         method: 'POST',
         headers: {
           'accept': '*/*',
@@ -134,14 +135,14 @@ export default function App() {
       <main className="space-y-12">
         {/* Hero Section */}
         <section className="relative w-full bg-primary flex flex-col md:block" id="hero">
-          <div className="relative w-full h-[85vh] md:h-[95vh] overflow-hidden bg-[#e0c4b8]">
+          <div className="relative w-full overflow-hidden md:h-[95vh] md:bg-[#e0c4b8]">
             <motion.img 
               initial={{ scale: 1.1, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ duration: 1.2, ease: "easeOut" }}
               alt="أستاذ فيزياء" 
-              className="w-full h-full object-contain md:object-cover md:object-top" 
-              src="https://lh3.googleusercontent.com/aida/ADBb0ujQJNwQ_lUyBxBW7f-Yfl491KRYiP6eENgWSdIuadw4kGuWyQz4RDy7FODxaV5d5WauUbzpiF-G4Qxl9ypbHuJ8KA9IGzvL3UncjEKTHu1US5hNouDRJmpgKhcyYVP-vI-O5EwdK0FcvaX6QVLKwxhmuSIZW3o1pu7A5r9gZEIK7Jc-Qy6Kk6hF5Oej43VfNjMXccZGCouLjDl-XTO5JeF_pjNrWoZu3evEUB1OZKifrkhSAag2dPcLff0"
+              className="block w-full h-auto md:h-full object-cover md:object-top" 
+              src={heroPhoto}
             />
             <div className="absolute inset-0 hero-gradient flex flex-col justify-end md:justify-center p-6 md:p-24 text-white text-center">
               <div className="max-w-7xl mx-auto w-full pb-8 md:pb-0">
@@ -315,7 +316,7 @@ export default function App() {
                       whileHover={!isSubmitting ? { scale: 1.02 } : {}}
                       whileTap={!isSubmitting ? { scale: 0.98 } : {}}
                       disabled={isSubmitting}
-                      className={`w-full py-5 md:py-6 rounded-full bg-gradient-to-r from-primary to-primary-container text-on-primary font-bold text-lg md:text-xl shadow-xl hover:shadow-2xl transition-all duration-300 flex items-center justify-center gap-3 group ${isSubmitting ? 'opacity-70 cursor-not-allowed' : ''}`} 
+                      className={`registration-submit-button group ${isSubmitting ? 'is-submitting' : ''}`} 
                       type="submit"
                     >
                       <span>{isSubmitting ? 'جاري الإرسال...' : 'إرسال بيانات التسجيل'}</span>

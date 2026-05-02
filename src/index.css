@@ -1,9 +1,9 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&family=Manrope:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Plus Jakarta Sans", sans-serif;
+  --font-sans: "Tajawal", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Tajawal", ui-sans-serif, system-ui, sans-serif;
   
   --color-primary: #003264;
   --color-primary-container: #1d4076;
@@ -31,4 +31,48 @@
 
 .hero-gradient {
   background: linear-gradient(to top, rgba(0, 50, 100, 1) 0%, rgba(0, 50, 100, 0.4) 60%, rgba(0, 50, 100, 0.2) 100%);
+}
+
+.registration-submit-button {
+  width: 100%;
+  min-height: 86px;
+  padding: 20px 28px;
+  border: 0;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #003264 0%, #0b477f 50%, #1d4076 100%);
+  color: #ffffff;
+  font: inherit;
+  font-size: clamp(18px, 4vw, 22px);
+  font-weight: 800;
+  line-height: 1.2;
+  cursor: pointer;
+  box-shadow: 0 18px 34px rgba(0, 50, 100, 0.24);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.registration-submit-button:hover {
+  box-shadow: 0 24px 44px rgba(0, 50, 100, 0.3);
+}
+
+.registration-submit-button:focus-visible {
+  outline: 3px solid rgba(0, 50, 100, 0.28);
+  outline-offset: 4px;
+}
+
+.registration-submit-button.is-submitting {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+@media (max-width: 640px) {
+  .registration-submit-button {
+    min-height: 72px;
+    padding: 18px 22px;
+  }
 }
