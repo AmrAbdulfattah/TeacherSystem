@@ -21,7 +21,7 @@ export default function App() {
     studentPhone: '',
     guardianPhone: '',
     stage: 'ثانوية عامة',
-    location: ' المحلة الكبرى'
+    location: 'المحلة الكبرى'
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showSuccess, setShowSuccess] = useState(false);
@@ -44,7 +44,7 @@ export default function App() {
 
     setIsSubmitting(true);
 
-    // Mapping string values to the numeric strings expected by the API
+    // Mapping displayed form values to the strings expected by the API
     const stageMap: Record<string, string> = {
       'ثانوية عامة': '0',
       'بكالوريا': '1',
@@ -52,8 +52,8 @@ export default function App() {
     };
 
     const branchMap: Record<string, string> = {
-      ' المحلة الكبرى': '0',
-      'محلة زياد': '1'
+      'المحلة الكبرى': 'ElMahala',
+      'محلة زياد': 'MahalatZyad'
     };
 
     const payload = {
@@ -99,7 +99,7 @@ export default function App() {
           studentPhone: '',
           guardianPhone: '',
           stage: 'ثانوية عامة',
-          location: ' المحلة الكبرى'
+          location: 'المحلة الكبرى'
         });
         // Scroll to success message
         const registrationSection = document.getElementById('registration');
@@ -303,7 +303,7 @@ export default function App() {
                         onChange={(e) => setFormData({...formData, location: e.target.value})}
                         className="w-full pr-12 pl-10 py-4 md:py-5 bg-surface-container-low rounded-xl border-none focus:ring-2 focus:ring-primary transition-all appearance-none text-on-surface-variant text-base md:text-lg"
                       >
-                        <option> المحلة الكبرى</option>
+                        <option>المحلة الكبرى</option>
                         <option>محلة زياد</option>
                       </select>
                       <ChevronDown className="absolute left-4 top-1/2 -translate-y-1/2 text-outline w-5 h-5 pointer-events-none" />
